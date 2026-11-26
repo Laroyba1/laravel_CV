@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Laporan Praktikum Pemrograman Web - MVC & Database Laravel</title>
+  <style>
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 12pt;
+      line-height: 1.6;
+      color: #000;
+      margin: 40px auto;
+      max-width: 800px;
+      padding: 20px;
+    }
+    h1, h2, h3, h4 {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #111827;
+      margin-top: 24px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 18pt;
+      text-align: center;
+      text-transform: uppercase;
+      border-bottom: 2px solid #000;
+      padding-bottom: 8px;
+    }
+    h2 {
+      font-size: 14pt;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 4px;
+      margin-top: 30px;
+    }
+    h3 {
+      font-size: 12pt;
+    }
+    .identitas {
+      margin: 25px 0;
+      padding: 15px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      font-family: Arial, sans-serif;
+      font-size: 11pt;
+    }
+    .identitas table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .identitas td {
+      padding: 4px 8px;
+    }
+    pre {
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 12px;
+      font-family: Consolas, monospace;
+      font-size: 10pt;
+      overflow-x: auto;
+      line-height: 1.4;
+    }
+    code {
+      font-family: Consolas, monospace;
+      background: #f3f4f6;
+      padding: 2px 4px;
+      border-radius: 4px;
+      font-size: 10.5pt;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-family: Arial, sans-serif;
+      font-size: 10.5pt;
+    }
+    table.data-table th, table.data-table td {
+      border: 1px solid #9ca3af;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    table.data-table th {
+      background: #e5e7eb;
+      font-weight: bold;
+    }
+    ul, ol {
+      margin-left: 20px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    .text-center {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>LAPORAN PRAKTIKUM PEMROGRAMAN WEB</h1>
+  <p class="text-center" style="font-family: Arial, sans-serif; font-weight: bold; margin-top: -5px;">
+    IMPLEMENTASI MODEL-VIEW-CONTROLLER (MVC), DATABASE MIGRATION, DAN ELOQUENT ORM PADA CV PORTOFOLIO
+  </p>
+
+  <div class="identitas">
+    <table>
+      <tr><td style="width: 160px;"><strong>Nama Mahasiswa</strong></td><td>: Jonzeven La Royba</td></tr>
+      <tr><td><strong>NIM</strong></td><td>: 5325600066</td></tr>
+      <tr><td><strong>Program Studi</strong></td><td>: Sarjana Terapan Teknologi Rekayasa Multimedia (TRM)</td></tr>
+      <tr><td><strong>Jurusan</strong></td><td>: Teknologi Multimedia Kreatif</td></tr>
+      <tr><td><strong>Perguruan Tinggi</strong></td><td>: Politeknik Elektronika Negeri Surabaya (PENS)</td></tr>
+      <tr><td><strong>Tahun Ajaran</strong></td><td>: 2026 / 2027</td></tr>
+    </table>
+  </div>
+
+  <h2>I. TUJUAN PRAKTIKUM</h2>
+  <ol>
+    <li>Memahami konsep dan alur kerja arsitektur <strong>Model-View-Controller (MVC)</strong> pada framework Laravel.</li>
+    <li>Mampu merancang skema database terstruktur menggunakan <strong>Laravel Migration</strong>.</li>
+    <li>Mampu mengimplementasikan <strong>Eloquent ORM</strong> untuk pemodelan tabel <code>skills</code> dan <code>experiences</code>.</li>
+    <li>Mampu melakukan pengisian data otomatis menggunakan <strong>Database Seeder</strong>.</li>
+    <li>Mampu mengalirkan data dari database melalui <strong>Controller</strong> ke template <strong>Blade View</strong> secara dinamis.</li>
+    <li>Memastikan seluruh styling visual (CSS) dan interaktivitas JavaScript portofolio tetap berjalan optimal.</li>
+  </ol>
+
+  <h2>II. DASAR TEORI</h2>
+  <h3>2.1 Arsitektur Model-View-Controller (MVC)</h3>
+  <p>MVC adalah pola desain perangkat lunak yang memisahkan logika aplikasi ke dalam 3 komponen utama:</p>
+  <ul>
+    <li><strong>Model:</strong> Berinteraksi langsung dengan basis data dan menangani aturan bisnis data.</li>
+    <li><strong>View:</strong> Menampilkan data ke antarmuka pengguna menggunakan Blade template engine.</li>
+    <li><strong>Controller:</strong> Menerima permintaan rute HTTP, memanggil Model untuk mengambil data, dan mengarahkannya ke View.</li>
+  </ul>
+
+  <h3>2.2 Laravel Migration &amp; Eloquent ORM</h3>
+  <p>Migration memungkinkan skema database dibuat dan dikelola melalui kode PHP terstruktur. Eloquent ORM memetakan baris tabel database menjadi objek yang mudah diakses dengan kueri berorientasi objek.</p>
+
+  <h2>III. LANGKAH-LANGKAH PRAKTIKUM</h2>
+  
+  <h3>3.1 Pembuatan Komponen MVC</h3>
+  <p>Menggunakan Artisan CLI untuk membuat Model, Migration, Seeder, dan Controller:</p>
+  <pre>php artisan make:model Skill -m -s
+php artisan make:model Experience -m -s
+php artisan make:controller CvController</pre>
+
+  <h3>3.2 Perancangan Database Migration</h3>
+  <p><strong>a. Tabel <code>skills</code> (database/migrations/*_create_skills_table.php):</strong></p>
+  <pre>Schema::create('skills', function (Blueprint $table) {
+    $table->id();
+    $table->string('nama');
+    $table->string('kategori')->default('bidang'); // 'bidang' atau 'software'
+    $table->string('deskripsi')->nullable();
+    $table->string('tingkat')->nullable(); // 'Pemula', 'Menengah', 'Mahir'
+    $table->timestamps();
+});</pre>
+
+  <p><strong>b. Tabel <code>experiences</code> (database/migrations/*_create_experiences_table.php):</strong></p>
+  <pre>Schema::create('experiences', function (Blueprint $table) {
+    $table->id();
+    $table->string('perusahaan');
+    $table->string('posisi');
+    $table->string('periode');
+    $table->string('logo')->nullable();
+    $table->json('detail')->nullable(); // JSON Array rincian pekerjaan
+    $table->timestamps();
+});</pre>
+
+  <h3>3.3 Pembuatan Eloquent Model</h3>
+  <p>Pada model <code>app/Models/Experience.php</code>, kolom <code>detail</code> ditambahkan fitur auto-casting agar langsung dibaca sebagai array:</p>
+  <pre>namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Experience extends Model
+{
+    protected $fillable = ['perusahaan', 'posisi', 'periode', 'logo', 'detail'];
+
+    protected $casts = [
+        'detail' => 'array',
+    ];
+}</pre>
+
+  <h3>3.4 Seeding Data (SkillSeeder &amp; ExperienceSeeder)</h3>
+  <p>Memasukkan 13 data keahlian dan 3 pengalaman profesional (Kingblox, Gamelab, Ebisee) secara otomatis melalui Seeder, lalu dijalankan via terminal:</p>
+  <pre>php artisan migrate
+php artisan db:seed</pre>
+
+  <h3>3.5 Controller &amp; Routing</h3>
+  <p>Menghubungkan kueri Model pada <code>app/Http/Controllers/CvController.php</code>:</p>
+  <pre>public function index()
+{
+    $keahlian = Skill::where('kategori', 'bidang')->get();
+    $software = Skill::where('kategori', 'software')->get();
+    $experiences = Experience::all();
+
+    return view('index', compact('profile', 'keahlian', 'software', 'experiences'));
+}</pre>
+
+  <p>Mendaftarkan rute pada <code>routes/web.php</code>:</p>
+  <pre>Route::get('/', [CvController::class, 'index'])->name('cv.index');</pre>
+
+  <h3>3.6 Integrasi Dinamis Blade View (index.blade.php)</h3>
+  <p>Data dari Controller di-render menggunakan direktif <code>@foreach</code> pada <code>resources/views/index.blade.php</code>:</p>
+  <pre>&lt;!-- Looping Data Pengalaman dari Database --&gt;
+@foreach($experiences as $exp)
+  &lt;article class="info-card experience-card"&gt;
+    &lt;div class="logo-box"&gt;
+      &lt;img src="{{ asset($exp->logo) }}" alt="Logo {{ $exp->perusahaan }}"&gt;
+    &lt;/div&gt;
+    &lt;div class="experience-main"&gt;
+      &lt;p class="card-year"&gt;{{ $exp->periode }}&lt;/p&gt;
+      &lt;h3&gt;{{ $exp->perusahaan }}&lt;/h3&gt;
+      &lt;p class="card-subtitle"&gt;{{ $exp->posisi }}&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;button class="accordion-toggle control-button" type="button" aria-controls="detail-exp-{{ $exp->id }}"&gt;Lihat detail&lt;/button&gt;
+    &lt;div class="accordion-detail" id="detail-exp-{{ $exp->id }}" hidden&gt;
+      &lt;ul&gt;
+        @foreach($exp->detail as $item)
+          &lt;li&gt;{{ $item }}&lt;/li&gt;
+        @endforeach
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+@endforeach</pre>
+
+  <h2>IV. HASIL DAN PEMBAHASAN</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Indikator Pengujian</th>
+        <th>Hasil Pengujian</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Akses HTTP Endpoint <code>GET /</code></td>
+        <td>Kode status HTTP 200 OK, halaman termuat penuh</td>
+        <td><strong style="color: green;">Berhasil</strong></td>
+      </tr>
+      <tr>
+        <td>Jumlah Record Model <code>Skill</code></td>
+        <td>13 data keahlian &amp; software termuat dari database</td>
+        <td><strong style="color: green;">Berhasil</strong></td>
+      </tr>
+      <tr>
+        <td>Jumlah Record Model <code>Experience</code></td>
+        <td>3 data pengalaman kerja (Kingblox, Gamelab, Ebisee) termuat</td>
+        <td><strong style="color: green;">Berhasil</strong></td>
+      </tr>
+      <tr>
+        <td>Rendering Blade View &amp; Aset</td>
+        <td>CSS grid, warna, dark mode toggle, dan accordion berjalan normal</td>
+        <td><strong style="color: green;">Berhasil</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>V. KESIMPULAN</h2>
+  <ol>
+    <li>Aplikasi CV portofolio telah berhasil dikonversi secara menyeluruh ke dalam arsitektur <strong>Model-View-Controller (MVC)</strong> framework Laravel.</li>
+    <li>Data keahlian (*skills*) dan riwayat pengalaman (*experiences*) tersimpan dengan aman pada basis data relasional melalui skema **Migration** dan pengisian data otomatis melalui **Seeder**.</li>
+    <li>Pemisahan logika data (Model), pengendali alur (Controller), dan antarmuka (Blade View) meningkatkan keterbacaan kode (*code readability*) dan mempermudah pemeliharaan (*maintainability*) aplikasi.</li>
+    <li>Seluruh komponen visual (HTML, CSS) dan skrip JavaScript interaktif tetap berfungsi secara presisi tanpa ada bagian antarmuka yang rusak.</li>
+  </ol>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" style="background:#0f172a; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <linearGradient id="headerGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="cardGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="shadow2" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Grid background -->
+  <g opacity="0.08" stroke="#fff" stroke-width="1">
+    <path d="M 0,60 L 900,60 M 0,120 L 900,120 M 0,180 L 900,180 M 0,240 L 900,240 M 0,300 L 900,300 M 0,360 L 900,360 M 0,420 L 900,420 M 0,480 L 900,480"/>
+    <path d="M 100,0 L 100,520 M 200,0 L 200,520 M 300,0 L 300,520 M 400,0 L 400,520 M 500,0 L 500,520 M 600,0 L 600,520 M 700,0 L 700,520 M 800,0 L 800,520"/>
+  </g>
+
+  <!-- Header -->
+  <rect x="50" y="35" width="130" height="30" rx="15" fill="#a855f7" fill-opacity="0.15" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="115" y="55" fill="#c084fc" font-size="13" font-weight="700" text-anchor="middle">LANGKAH 02</text>
+  <text x="195" y="58" fill="#f8fafc" font-size="22" font-weight="800">Arsitektur Model-View-Controller (MVC)</text>
+  <text x="50" y="90" fill="#94a3b8" font-size="14">Alur pemisahan tanggung jawab kode antara Database Model, Bisnis Logik Controller, dan Blade View</text>
+
+  <!-- Flowchart Diagram Containers -->
+  <g transform="translate(50, 115)">
+    <!-- 1. Model Card -->
+    <g filter="url(#shadow2)">
+      <rect x="0" y="20" width="240" height="340" rx="12" fill="url(#cardGrad2)" stroke="#38bdf8" stroke-width="1.5"/>
+      <rect x="0" y="20" width="240" height="38" rx="12" fill="#0284c7" fill-opacity="0.25"/>
+      <text x="20" y="45" fill="#38bdf8" font-size="14" font-weight="800">MODEL (Eloquent)</text>
+      <text x="20" y="80" fill="#94a3b8" font-size="12">app/Models/</text>
+      
+      <!-- Subcard Skill -->
+      <rect x="15" y="100" width="210" height="95" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="25" y="122" fill="#f8fafc" font-size="13" font-weight="700">Skill.php</text>
+      <text x="25" y="142" fill="#64748b" font-size="11">$fillable = ['nama',</text>
+      <text x="25" y="158" fill="#64748b" font-size="11">'kategori', 'deskripsi',</text>
+      <text x="25" y="174" fill="#64748b" font-size="11">'tingkat']</text>
+
+      <!-- Subcard Experience -->
+      <rect x="15" y="210" width="210" height="110" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="25" y="232" fill="#f8fafc" font-size="13" font-weight="700">Experience.php</text>
+      <text x="25" y="252" fill="#64748b" font-size="11">$casts = [</text>
+      <text x="35" y="268" fill="#f59e0b" font-size="11">'detail' =&gt; 'array'</text>
+      <text x="25" y="284" fill="#64748b" font-size="11">];</text>
+      <text x="25" y="302" fill="#10b981" font-size="11">Auto JSON Cast ✓</text>
+    </g>
+
+    <!-- Arrow 1: Model to Controller -->
+    <path d="M 245,190 L 285,190" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="6,4"/>
+    <text x="265" y="180" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">Data</text>
+
+    <!-- 2. Controller Card -->
+    <g transform="translate(290, 0)" filter="url(#shadow2)">
+      <rect x="0" y="0" width="250" height="380" rx="12" fill="url(#cardGrad2)" stroke="#a855f7" stroke-width="1.8"/>
+      <rect x="0" y="0" width="250" height="40" rx="12" fill="#9333ea" fill-opacity="0.25"/>
+      <text x="20" y="26" fill="#c084fc" font-size="14" font-weight="800">CONTROLLER</text>
+      <text x="20" y="60" fill="#94a3b8" font-size="12">app/Http/Controllers/</text>
+      <text x="20" y="78" fill="#f8fafc" font-size="14" font-weight="700">CvController.php</text>
+
+      <rect x="15" y="95" width="220" height="260" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="25" y="118" fill="#a855f7" font-size="12" font-family="monospace">public function index()</text>
+      <text x="25" y="136" fill="#64748b" font-size="11" font-family="monospace">{</text>
+      
+      <text x="35" y="156" fill="#38bdf8" font-size="11" font-family="monospace">// Ambil dari Model</text>
+      <text x="35" y="174" fill="#f8fafc" font-size="11" font-family="monospace">$keahlian = Skill::</text>
+      <text x="45" y="190" fill="#94a3b8" font-size="11" font-family="monospace">where('kategori',</text>
+      <text x="45" y="206" fill="#10b981" font-size="11" font-family="monospace">'bidang')-&gt;get();</text>
+
+      <text x="35" y="230" fill="#f8fafc" font-size="11" font-family="monospace">$experiences =</text>
+      <text x="45" y="246" fill="#10b981" font-size="11" font-family="monospace">Experience::all();</text>
+
+      <text x="35" y="274" fill="#ec4899" font-size="11" font-family="monospace">return view('index',</text>
+      <text x="45" y="290" fill="#ec4899" font-size="11" font-family="monospace">compact(...));</text>
+      <text x="25" y="312" fill="#64748b" font-size="11" font-family="monospace">}</text>
+      <text x="25" y="340" fill="#10b981" font-size="11">✓ Injeksi ke View</text>
+    </g>
+
+    <!-- Arrow 2: Controller to View -->
+    <path d="M 545,190 L 585,190" stroke="#ec4899" stroke-width="3" stroke-dasharray="6,4"/>
+    <text x="565" y="180" fill="#ec4899" font-size="11" font-weight="700" text-anchor="middle">View</text>
+
+    <!-- 3. View Card -->
+    <g transform="translate(590, 20)" filter="url(#shadow2)">
+      <rect x="0" y="0" width="210" height="340" rx="12" fill="url(#cardGrad2)" stroke="#ec4899" stroke-width="1.5"/>
+      <rect x="0" y="0" width="210" height="38" rx="12" fill="#db2777" fill-opacity="0.25"/>
+      <text x="20" y="25" fill="#f472b6" font-size="14" font-weight="800">VIEW (Blade)</text>
+      <text x="20" y="60" fill="#94a3b8" font-size="12">resources/views/</text>
+      <text x="20" y="78" fill="#f8fafc" font-size="13" font-weight="700">index.blade.php</text>
+
+      <rect x="15" y="95" width="180" height="225" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="25" y="120" fill="#ec4899" font-size="11" font-family="monospace">@foreach($experiences</text>
+      <text x="25" y="136" fill="#ec4899" font-size="11" font-family="monospace">   as $exp)</text>
+      <text x="25" y="156" fill="#f8fafc" font-size="11" font-family="monospace">&lt;h3&gt;{{ $exp-&gt;perusahaan }}</text>
+      <text x="25" y="174" fill="#94a3b8" font-size="11" font-family="monospace">&lt;p&gt;{{ $exp-&gt;posisi }}</text>
+      <text x="25" y="194" fill="#ec4899" font-size="11" font-family="monospace">@endforeach</text>
+
+      <line x1="25" y1="210" x2="175" y2="210" stroke="#334155" stroke-width="1"/>
+
+      <text x="25" y="230" fill="#38bdf8" font-size="11" font-family="monospace">@foreach($keahlian</text>
+      <text x="25" y="246" fill="#38bdf8" font-size="11" font-family="monospace">   as $skill)</text>
+      <text x="25" y="266" fill="#f8fafc" font-size="11" font-family="monospace">&lt;h3&gt;{{ $skill-&gt;nama }}</text>
+      <text x="25" y="286" fill="#38bdf8" font-size="11" font-family="monospace">@endforeach</text>
+      <text x="25" y="306" fill="#10b981" font-size="11">✓ HTML &amp; CSS Ready</text>
+    </g>
+  </g>
+</svg>

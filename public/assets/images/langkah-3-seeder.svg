@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" style="background:#0f172a; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <linearGradient id="headerGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="cardGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="shadow3" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Background grid -->
+  <g opacity="0.08" stroke="#fff" stroke-width="1">
+    <path d="M 0,60 L 900,60 M 0,120 L 900,120 M 0,180 L 900,180 M 0,240 L 900,240 M 0,300 L 900,300 M 0,360 L 900,360 M 0,420 L 900,420 M 0,480 L 900,480"/>
+    <path d="M 100,0 L 100,520 M 200,0 L 200,520 M 300,0 L 300,520 M 400,0 L 400,520 M 500,0 L 500,520 M 600,0 L 600,520 M 700,0 L 700,520 M 800,0 L 800,520"/>
+  </g>
+
+  <!-- Header -->
+  <rect x="50" y="35" width="130" height="30" rx="15" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="1.5"/>
+  <text x="115" y="55" fill="#34d399" font-size="13" font-weight="700" text-anchor="middle">LANGKAH 03</text>
+  <text x="195" y="58" fill="#f8fafc" font-size="22" font-weight="800">Database Seeder &amp; Pengisian Data Otomatis</text>
+  <text x="50" y="90" fill="#94a3b8" font-size="14">Menyimpan data riwayat keahlian dan pengalaman portofolio Jonzeven ke dalam database</text>
+
+  <!-- Content 2 Columns -->
+  <g transform="translate(50, 115)">
+    <!-- Left Column: Seeder Code -->
+    <g filter="url(#shadow3)">
+      <rect width="400" height="360" rx="12" fill="url(#cardGrad3)" stroke="#334155" stroke-width="1.5"/>
+      <rect width="400" height="36" rx="12" fill="#1e293b"/>
+      <circle cx="20" cy="18" r="5" fill="#ef4444"/>
+      <circle cx="36" cy="18" r="5" fill="#f59e0b"/>
+      <circle cx="52" cy="18" r="5" fill="#10b981"/>
+      <text x="210" y="23" fill="#cbd5e1" font-size="12" font-family="monospace" text-anchor="middle">database/seeders/SkillSeeder.php</text>
+
+      <text x="20" y="65" fill="#64748b" font-size="12" font-family="monospace">&lt;?php</text>
+      <text x="20" y="85" fill="#a855f7" font-size="12" font-family="monospace">class SkillSeeder extends Seeder {</text>
+      <text x="35" y="105" fill="#38bdf8" font-size="12" font-family="monospace">public function run(): void {</text>
+      <text x="50" y="125" fill="#f8fafc" font-size="11" font-family="monospace">$skills = [</text>
+      
+      <!-- Sample item 1 -->
+      <text x="65" y="145" fill="#94a3b8" font-size="11" font-family="monospace">['nama' =&gt; <tspan fill="#10b981">'Graphic Design'</tspan>,</text>
+      <text x="75" y="162" fill="#94a3b8" font-size="11" font-family="monospace">'kategori' =&gt; <tspan fill="#38bdf8">'bidang'</tspan>,</text>
+      <text x="75" y="179" fill="#94a3b8" font-size="11" font-family="monospace">'tingkat' =&gt; <tspan fill="#f59e0b">'Mahir'</tspan>],</text>
+
+      <!-- Sample item 2 -->
+      <text x="65" y="200" fill="#94a3b8" font-size="11" font-family="monospace">['nama' =&gt; <tspan fill="#10b981">'Blender'</tspan>,</text>
+      <text x="75" y="217" fill="#94a3b8" font-size="11" font-family="monospace">'kategori' =&gt; <tspan fill="#38bdf8">'software'</tspan>,</text>
+      <text x="75" y="234" fill="#94a3b8" font-size="11" font-family="monospace">'tingkat' =&gt; <tspan fill="#f59e0b">'Menengah'</tspan>],</text>
+
+      <text x="65" y="255" fill="#64748b" font-size="11" font-family="monospace">// ... 11 data skill lainnya</text>
+      <text x="50" y="275" fill="#f8fafc" font-size="11" font-family="monospace">];</text>
+
+      <text x="50" y="295" fill="#ec4899" font-size="11" font-family="monospace">Skill::updateOrCreate(...);</text>
+      <text x="35" y="315" fill="#38bdf8" font-size="12" font-family="monospace">}</text>
+      <text x="20" y="335" fill="#a855f7" font-size="12" font-family="monospace">}</text>
+    </g>
+
+    <!-- Right Column: Database Records & Seeding Terminal Output -->
+    <g transform="translate(425, 0)" filter="url(#shadow3)">
+      <rect width="375" height="360" rx="12" fill="url(#cardGrad3)" stroke="#334155" stroke-width="1.5"/>
+      <rect width="375" height="36" rx="12" fill="#1e293b"/>
+      <text x="25" y="23" fill="#cbd5e1" font-size="13" font-weight="700">Hasil Seeding Database</text>
+      <rect x="290" y="8" width="70" height="20" rx="4" fill="#10b981" fill-opacity="0.2"/>
+      <text x="325" y="22" fill="#10b981" font-size="11" font-weight="700" text-anchor="middle">SUKSES</text>
+
+      <!-- Terminal execution box -->
+      <rect x="20" y="55" width="335" height="110" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="35" y="78" fill="#38bdf8" font-size="12" font-family="monospace">$ php artisan db:seed</text>
+      <text x="35" y="98" fill="#94a3b8" font-size="11" font-family="monospace">Seeding database.</text>
+      <text x="35" y="118" fill="#10b981" font-size="11" font-family="monospace">SkillSeeder ................... 202 ms DONE</text>
+      <text x="35" y="138" fill="#10b981" font-size="11" font-family="monospace">ExperienceSeeder .............. 34 ms DONE</text>
+
+      <!-- Stats badge grid -->
+      <g transform="translate(20, 180)">
+        <rect width="160" height="75" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
+        <text x="15" y="25" fill="#94a3b8" font-size="11">Total Data Keahlian</text>
+        <text x="15" y="55" fill="#10b981" font-size="26" font-weight="800">13</text>
+        <text x="60" y="52" fill="#cbd5e1" font-size="11">Skill tersimpan</text>
+
+        <rect x="175" y="0" width="160" height="75" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+        <text x="190" y="25" fill="#94a3b8" font-size="11">Total Pengalaman</text>
+        <text x="190" y="55" fill="#38bdf8" font-size="26" font-weight="800">3</text>
+        <text x="220" y="52" fill="#cbd5e1" font-size="11">Instansi / Proyek</text>
+      </g>
+
+      <!-- Companies list preview -->
+      <g transform="translate(20, 270)">
+        <rect width="335" height="70" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <text x="15" y="23" fill="#f8fafc" font-size="11" font-weight="700">Perusahaan yang Disimpan:</text>
+        <text x="15" y="42" fill="#f59e0b" font-size="11">1. Kingblox (Content Creator &amp; Designer)</text>
+        <text x="15" y="58" fill="#38bdf8" font-size="11">2. Gamelab Indonesia | 3. Ebisee (Animator)</text>
+      </g>
+    </g>
+  </g>
+</svg>
